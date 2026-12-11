@@ -22,7 +22,7 @@ define("tmip_acc_upgr_url", 		tmip_service_url.'/members/index.php?rnDs=1&page=s
 // URLSonsider purging the cache to ensure the tracki
 define("tmip_support_link", 		tmip_link(tmip_support_url,'<b>'.tmip_support_url.'</b>'));
 define("tmip_lrn_invtrk_url", 		tmip_learnbl_url.'how-to-make-a-visitor-tracker-invisible-91/?wpp=wp_plugin_settings_page');
-define("tmip_wp_plugin_review", 	'https://wordpress.org/support/plugin/tracemyip-visitor-analytics-ip-tracking-control/reviews/?rate=5#new-post');
+define("tmip_wp_plugin_review", 	'https://wordpress.org/support/plugin/tracemyip-visitor-analytics-ip-tracking-control/reviews/#new-post');
 
 
 ### UNFILTERED STATS TRACKER
@@ -30,14 +30,13 @@ define("tmipu_name", 				'TraceMyIP'); 								// Identity name
 define("tmipu_uf_stats", 			'UnFiltered Stats'); 						// UnFiltered Stats
 define("tmipu_uf_stats_settings",	tmipu_uf_stats.' Settings (Local)'); 		// UnFiltered Stats Settings (Link Name to settings)
 define("tmipu_uf_tmip_unf_stats", 	tmipu_name.' '.tmipu_uf_stats.'');			// TraceMyIP UnFiltered Stats (Title)
-define("tmipu_uf_stats_learn_diff",	tmip_learnbl_url.'/tracemyip-unfiltered-stats-for-wordpress-2981/?wp_plugin=unfiltered_stats_pages');
+define("tmipu_uf_stats_learn_diff",	tmip_learnbl_url.'tracemyip-unfiltered-stats-for-wordpress-2981/?wp_plugin=unfiltered_stats_pages');
 
-$v1='This panel shows <a href="'.admin_url().'">'.tmipu_uf_stats.'</a> summary only. Please read about it <a href="'.tmipu_uf_stats_learn_diff.'" target="_blank">here</a>.';
-$v2='complete <b>real</b> visitor IPs statistics and alerts';
-$v3='navigate to <a href="admin.php?page=tmip">TraceMyIP console</a>';
-define("tmipu_uf_vistr_srv_notice_1",$v1.' To continue using this panel and for '.$v2.', <a href="admin.php?page=tmip_lnk_wp_settings">setup a tracker</a> and '.$v3);
+$dashboard_link='<a href="'.esc_url(admin_url('index.php')).'">UnFiltered Stats</a>';
+$v1=' <a href="'.esc_url(tmipu_uf_stats_learn_diff).'" target="_blank" rel="noopener noreferrer">About UnFiltered Stats</a>.';
+define("tmipu_uf_vistr_srv_notice_1",$dashboard_link.' records website activity directly in WordPress. No TraceMyIP.org account is required. For advanced visitor IP tracking, email alerts and access controls, set up the TraceMyIP Visitor Tracker.'.$v1);
 define("tmipu_uf_vistr_srv_btnurl_1", 'admin.php?page=tmip_lnk_wp_settings');
-define("tmipu_uf_vistr_srv_notice_2",$v1.' For '.$v2.', '.$v3);
+define("tmipu_uf_vistr_srv_notice_2",'This panel displays local '.$dashboard_link.'. For detailed individual visitor activity, IP tracking and email alerts, open the TraceMyIP console.'.$v1);
 define("tmipu_uf_vistr_srv_btnurl_2", 'admin.php?page=tmip');
 
 

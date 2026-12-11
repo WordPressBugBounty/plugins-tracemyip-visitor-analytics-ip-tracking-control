@@ -41,8 +41,8 @@ function tmip_plugins_dirpath($file) {
 	
 	// Functions URLS
 	$tmip_plugin_sett_url=	$tmip_plugin_admin_url.'admin.php?page=tmip_lnk_wp_settings';
-	$tmip_rate_wp_url=		'//wordpress.org/support/plugin/'.$tmip_plugin_dir_name.'/reviews/?rate=';
-	$tmip_rate_pl_url=		$tmip_plugin_admin_url.'admin.php?page=tmip_lnk_wp_settings&showdivtarget=sec_rate&rate=';
+	$tmip_rate_wp_url=		tmip_wp_plugin_review;
+	$tmip_rate_pl_url=		tmip_wp_plugin_review;
 }
 function tmip_static_urls() {
 	if (defined('tmip_home_page_url')) return NULL;
@@ -270,8 +270,7 @@ function tmip_access_reports(){
 		'tmip_lnk_myipv_46_adr',
 		'tmip_myipv_46_adr'
 	); 
-	if (!empty(get_option(tmip_db_options_vars['vis_tracker_code']['db_var']))) { 
-		if (tmip_enable_meta_rating_menu) {
+	if (tmip_enable_meta_rating_menu) {
 			add_submenu_page(
 				$menuID,				// Parent menu tree slug
 				ucwords(tmip_submenu_rate_service),	// page title
@@ -280,7 +279,6 @@ function tmip_access_reports(){
 				'tmip_rate_serv_lnk',
 				'tmip_rate_serv'		// callback function
 			); 
-		}
 	}
 	add_submenu_page(
 		$menuID,
@@ -394,18 +392,18 @@ $output = '
     }
 </style>
 <h2 class="tmip_sec_title">
-    <i class="fa fa-'.$helpNRateSec.' fa-lg" style="color: #02970C; opacity: 0.8;"></i> Your Rating Lights the Way!
+    <i class="fa fa-'.$helpNRateSec.' fa-lg" style="color: #02970C; opacity: 0.8;"></i> Share your experience with TraceMyIP
 </h2>
 <div class="ratehelp">
     <img src="'.$tmip_plugin_dir_url.'images/tmip_team_photo_set_1.jpg" alt="TraceMyIP Team" style="float: left; margin-right: 15px; max-height: 300px;">
     
     <blockquote>
-        <p>Please, take a minute to <b>support people</b> who have worked on this project. Your kind words are <u>important</u> to them.</p>
-        <p><b>Since 2008</b>, they have worked on '.tmip_service_Nname.' to invent new tech and improve your experience with the WordPress integration. Your 5-star rating isn\'t just feedback; it\'s a heartfelt "Thank You!" that sparks their drive to maintain this project and guides others toward a stellar experience.</p>
-        <p><b>Thank you</b> in advance for your kindness <i class="fa fa-'.$thankYouIcon.' fa-lg" style="color: #AA0000; opacity: 0.8;"></i></p>
+        <p>Have you found TraceMyIP useful? Please consider sharing your experience on WordPress.org.</p>
+        <p>Your feedback helps us improve the plugin and lets other WordPress users know what to expect.</p>
+        <p>Thank you for using TraceMyIP.</p>
     </blockquote>
     <div style="width:100%; text-align:center;">
-        <button type="button" class="tmip_submit_button1" style="outline-color: transparent;" onclick="window.open(\''.tmip_wp_plugin_review.'\')">Review Now</button>
+        <a href="'.esc_url(tmip_wp_plugin_review).'" class="button button-primary" target="_blank" rel="noopener noreferrer">Leave a review</a>
     </div>
 	<div style="clear: both;"></div>
 </div>
@@ -413,38 +411,12 @@ $output = '
 	return $output;
 }
 
-function tmip_plugin_row_add_rating($links,$file) {
-	global 	$tmip_plugin_dir_name,$tmip_plugin_pathbase,$tmip_plugin_sett_url,$tmip_plugin_dir_name,
-			$tmip_rate_wp_url,$tmip_rate_pl_url,$WP_admin_pages;
-	
-	if ($WP_admin_pages) tmip_load_js();
-	
-	if ($tmip_plugin_pathbase!==$file) return $links;
-	$rating=array();
-	$rating[1]='poor';
-	$rating[2]='works';
-	$rating[3]='good';
-	$rating[4]='great';
-	$rating[5]='awesome';
-	
-	$linkSet='';
-	$linkSet=__(ucfirst(tmip_lang_please_rate_us).' ',$tmip_plugin_dir_name);
-	$linkSet .='<span class="rate-tmip-stars">';
-	foreach ($rating as $value=>$name) {
-		$rate_url=$tmip_rate_wp_url;
-		$url_target='target="_blank"';
-		if (tmip_enable_meta_rating==2 and $value<5) {
-
-			//$name=$rating[$value];
-			$rate_url=$tmip_rate_pl_url;
-			$url_target='';
-		}
-		$linkSet .="<a href='".$rate_url.$value."#new-post' ".$url_target." data-rating='".$value."' title='" . __($name, $tmip_plugin_dir_name)."'><span class='dashicons dashicons-star-filled' style='color:#ffb900!important;'></span></a>";
-	}
-	$linkSet .='<span>';
-	$links[] = $linkSet;
-	
-	return $links;
+function tmip_plugin_row_add_rating($links, $file) {
+    global $tmip_plugin_pathbase, $WP_admin_pages;
+    if ($tmip_plugin_pathbase !== $file) return $links;
+    if ($WP_admin_pages) tmip_load_js();
+    $links[] = '<a href="' . esc_url(tmip_wp_plugin_review) . '" target="_blank" rel="noopener noreferrer">' . esc_html__('Leave a review', 'tracemyip-local-stats') . '</a>';
+    return $links;
 }
 function tmip_plugin_action_links($links) {
 	global $tmip_plugin_sett_url; 

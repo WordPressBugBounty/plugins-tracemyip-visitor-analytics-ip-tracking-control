@@ -1,17 +1,17 @@
 <?php
 defined('ABSPATH') || exit;
 /*
-	Plugin Name: An Official TraceMyIP Tracker with email alerts
+	Plugin Name: TraceMyIP - Visitor IP Tracker, Page View Statistics & Email Alerts
 	Plugin URI: https://www.tracemyip.org
-	Description: Website visitor IP address activity tracking, IP analytics, visitor email alerts, IP changes tracker and visitor IP address blocking. UnFiltered post stats dashboard. Tag visitors IPs, count and track post views, schedule email alerts, control and manage pages, links and protect contact forms. GDPR options.
-	Version: 2.75
+	Description: Track visitor IPs and page views with local WordPress statistics. Add advanced visitor tracking, email alerts and access controls with TraceMyIP.org.
+	Version: 2.76
 	Author: TraceMyIP.org
 	Author URI: https://www.TraceMyIP.org
 	Text Domain: tracemyip-local-stats
 	License: GPLv2 (or later)
 	License URI: http://www.gnu.org/licenses/gpl-2.0.html
 */
-if (!defined('TMIP_VERSION') ) 		define('TMIP_VERSION', '2.75');
+if (!defined('TMIP_VERSION') ) 		define('TMIP_VERSION', '2.76');
 
 ### SET CONSTANTS ############################################
 // header('X-XSS-Protection:0');
@@ -22,7 +22,7 @@ require_once(tmip_plugin_path.'languages/en.php'); /* Load plugin constants */
 define("tmip_plugin_dir_name", 			'tracemyip-visitor-analytics-ip-tracking-control', false);
 define("tmip_enable_local_tracker_ops", 1); 	// 1-Enable [UnFiltered Stats Tracker] options 052425122331
 define("tmip_enable_user_notices", 		1); 	// User notices on WP Dashboard: 1-enable
-define("tmip_enable_meta_rating", 		2); 	// Show rate section. 1-post selected rating, 2-show transitional screen
+define("tmip_enable_meta_rating", 		1); 	// Show neutral review link
 define("tmip_enable_meta_rating_menu", 	1); 	// Show rate section menu link
 define("tmip_codes_usage_rate_thresh",	3); 	// Number of tracker calls required to show rating panel
 define("tmip_html_to_js_format_realti", 1); 	// 1- Enable real time HTML to JavaScript code conversion

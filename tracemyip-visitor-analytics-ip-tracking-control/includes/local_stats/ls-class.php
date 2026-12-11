@@ -403,7 +403,7 @@ class TMIP_Local_Stats {
 	public static function tmip_parent_serv_notice($return=NULL) {
         $output=array('par_notice'=>'','par_btn_url'=>'','par_btn_trg'=>'','par_btn_name'=>'');
         if (defined('tmipu_uf_vistr_srv_notice_1') and defined('tmipu_uf_vistr_srv_notice_2')) {
-            if (empty(get_option(tmip_vis_trk_ploads_curr_opt))) {
+            if (empty(get_option(tmip_visit_tracker_opt))) {
                 $output['par_notice']=tmipu_uf_vistr_srv_notice_1;
                 $output['par_btn_url']=tmipu_uf_vistr_srv_btnurl_1;
                 $output['par_btn_trg']=''; // 'target="_blank"
@@ -411,7 +411,7 @@ class TMIP_Local_Stats {
             } else {
                 $output['par_notice']=tmipu_uf_vistr_srv_notice_2;
                 $output['par_btn_url']=tmipu_uf_vistr_srv_btnurl_2;
-                $output['par_btn_trg']='"';
+                $output['par_btn_trg']='';
                 $output['par_btn_name']='GO';
             }
         }

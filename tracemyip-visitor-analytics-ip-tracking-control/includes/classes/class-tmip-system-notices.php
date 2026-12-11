@@ -11,11 +11,13 @@
      	'min_fe_req'  	=> 0,	// Require at least X site front end requests to show notice
       	'min_trk_loads' => 500,	// Require at least X TMIP tracker code site front end requests to show notice
 */
+defined('ABSPATH') || exit;
 class TMIPSystemNotices {
     private $notices;
     private $current_notice_key;
     private $settings;
-    private static $view_count_incremented = false; // Add this static property
+    private $debug_usr_notices = 0;
+    private static $view_count_incremented = false;
 	
     public function __construct() {
 		global $tmip_plugin_dir_url;
@@ -33,7 +35,7 @@ class TMIPSystemNotices {
 
 		// Get saved notices with view counts
 		$saved_notices = get_option(tmip_user_notice_views, []);
-		if (empty($saved_notices)) $saved_notices=array();
+		if (!is_array($saved_notices)) $saved_notices=array();
 
 		// Merge file notices with saved data, preserving view counts and first_view
 		$this->notices = $file_notices;
@@ -43,14 +45,17 @@ class TMIPSystemNotices {
 					$this->notices[$key]['views'] = $saved_notice['views'];
 				}
 				if (isset($saved_notice['first_view'])) {
-					$this->notices[$key]['first_view'] = $saved_notice['first_view'];
-				}
+                    $this->notices[$key]['first_view'] = $saved_notice['first_view'];
+                }
+                if (isset($saved_notice['last_view'])) {
+                    $this->notices[$key]['last_view'] = $saved_notice['last_view'];
+                }
 			}
 		}
 		
 		$this->debug_usr_notices = ($tmip_notices_debug ?? 0);
 
-		add_action('admin_init', [$this, 'maybe_show_notice']);
+		add_action('admin_notices', [$this, 'maybe_show_notice']);
 		add_action('wp_ajax_tmip_dismiss_notice', [$this, 'handle_dismissal']);
 	}
 
@@ -76,6 +81,9 @@ class TMIPSystemNotices {
             return;
         }
 
+        // Only render on the site dashboard or an explicit TraceMyIP admin page.
+        if (self::$view_count_incremented || !$this->is_notice_screen()) return;
+
         // Check if we should show a notice
         $notice_to_show = $this->get_notice_to_show();
         if (!$notice_to_show) {
@@ -91,8 +99,17 @@ class TMIPSystemNotices {
         if (!isset($this->notices[$this->current_notice_key]['first_view'])) {
             $this->notices[$this->current_notice_key]['first_view'] = time();
         }
-        update_option(tmip_user_notice_views, $this->notices);
-        add_action('admin_notices', [$this, 'display_notice']);
+        $this->notices[$this->current_notice_key]['last_view'] = time();
+        $saved = get_option(tmip_user_notice_views, array());
+        if (!is_array($saved)) $saved = array();
+        $key = $this->current_notice_key;
+        if (!isset($saved[$key]) || !is_array($saved[$key])) $saved[$key] = array();
+        foreach (array('views', 'first_view', 'last_view') as $field) {
+            $saved[$key][$field] = $this->notices[$key][$field];
+        }
+        update_option(tmip_user_notice_views, $saved);
+        self::$view_count_incremented = true;
+        $this->display_notice();
     }
 	
 	
@@ -100,6 +117,15 @@ class TMIPSystemNotices {
 	private function get_notice_date_format($unix) {
 		if ($unix) return date("m-d-Y H:i:s",$unix);
 	}
+
+    private function is_notice_screen($setup_only = false) {
+        $screen = get_current_screen();
+        if (!$screen || is_network_admin() || is_user_admin()) return false;
+        $page = isset($_GET['page']) && is_string($_GET['page']) ? sanitize_key(wp_unslash($_GET['page'])) : '';
+        if ($setup_only) return $page === 'tmip_lnk_wp_settings' && substr($screen->id, -strlen('_page_tmip_lnk_wp_settings')) === '_page_tmip_lnk_wp_settings';
+        if ($screen->id === 'dashboard') return true;
+        return in_array($page, array('tmip_local_stats', 'tmip_lnk_wp_settings'), true) && substr($screen->id, -strlen('_page_' . $page)) === '_page_' . $page;
+    }
 
     private function get_notice_to_show() {
         $now = time();
@@ -111,6 +137,8 @@ class TMIPSystemNotices {
         foreach ( $notice_arr as $notice_key_name => $notice) {
 			
 			$tr_action=array();
+            if (!empty($notice['setup_screen_only']) && !$this->is_notice_screen(true)) continue;
+            if (!empty($notice['interval_days']) && !empty($notice['last_view']) && $now < (int)$notice['last_view'] + $notice['interval_days'] * DAY_IN_SECONDS) continue;
 			
             // Check if option is set, not or equals
             if (isset($notice['if_option_is'])) {
@@ -170,23 +198,19 @@ class TMIPSystemNotices {
 			$install_date = get_option(tmip_user_notice_install_date); // If not present, plugin was installed before user notices implementation
             if ($days_after > 0) {
                 $required_date = strtotime('-'.$days_after.' days');
-                if (!empty($install_date) and $install_date > $required_date) {
+                if (empty($install_date) || $install_date > $required_date) {
                     $tr_action[]='Show '.$days_after.' day(s) after installation date: '.$this->get_notice_date_format($install_date);
                 }
             }
 
-            // Check minimum total UnFiltered Stats logged views
-            $min_fe_req = isset($notice['min_fe_req']) ? $notice['min_fe_req'] : $this->settings['min_fe_req'];
-            if ($min_fe_req > 0 && !$this->has_min_unfiltered_stats_view_req($min_fe_req)) {
-                $tr_action[]='Check minimum site front-end requests: '.$this->has_min_unfiltered_stats_view_req(0,1).' > '.$min_fe_req;
+            $min_fe_req = (int)($notice['min_fe_req'] ?? 0);
+            $min_trk_loads = (int)($notice['min_trk_loads'] ?? 0);
+            $local_ok = $min_fe_req <= 0 || $this->has_min_unfiltered_stats_view_req($min_fe_req);
+            $hosted_ok = $min_trk_loads <= 0 || $this->has_min_tracker_loads($min_trk_loads);
+            if (!empty($notice['either_activity']) ? (!$local_ok && !$hosted_ok) : (!$local_ok || !$hosted_ok)) {
+                $tr_action[] = 'Minimum activity not reached';
             }
-			
-            // Check minimum TMIP tracker code requests
-            $min_trk_loads = isset($notice['min_trk_loads']) ? $notice['min_trk_loads'] : $this->settings['min_trk_loads'];
-            if ($min_trk_loads > 0 && !$this->has_min_tracker_loads($min_trk_loads)) {
-                $tr_action[]='Check minimum TMIP tracker code requests';
-            }
-			
+
 			// Debug action preview
 			if (!empty($this->debug_usr_notices)) {
 				$debugArr=array();
@@ -224,7 +248,7 @@ class TMIPSystemNotices {
 	
 	// Lifetime UnFiltered Stats views logged
     private function has_min_unfiltered_stats_view_req($min_count,$output_count=0) {
-		$tmip_lc_total_logged_views_const=TMIP_Local_Stats_Config::tmip_lc_total_logged_views_const;
+		$tmip_lc_total_logged_views_const='tmip_lc_total_logged_views';
 		$count_now = (int)get_option($tmip_lc_total_logged_views_const); 
 		if ($output_count) return $count_now;
         return $count_now >= $min_count;
@@ -243,133 +267,52 @@ class TMIPSystemNotices {
 
         $notice = $this->notices[$this->current_notice_key];
 		
-        // Prepare styles
-        $font_color = isset($notice['font_color']) ? $notice['font_color'] : '#FEFEFE';
-        $font_size = isset($notice['font_size']) ? $notice['font_size'] : '1em';
-        $border_color = isset($notice['border_color']) ? $notice['border_color'] : '#00D898';
-        $border_radius = isset($notice['border_radius']) ? $notice['border_radius'] : '0px';
-        $background = isset($notice['background']) ? $notice['background'] : '#646667';
         ?>
-        <style>
-        .tmip-notice-<?php echo esc_attr($this->current_notice_key); ?> {
-            color: <?php echo esc_attr($font_color); ?> !important;
-            position: relative !important;
-            display: block !important;
-            border: 2px dashed <?php echo esc_attr($border_color); ?> !important;
-			border-radius: 15px!important;
-            background: <?php echo esc_attr($background); ?> !important;
-            //box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.6) !important;
-			box-shadow: inset 0 5px 6px rgba(0, 0, 0, 1) !important;
-			padding: 6px 10px!important;
-			max-width: 820px!important;
-			margin: 0 auto!important;
- 			margin-bottom: 15px!important;
-       }
-        .tmip-notice-<?php echo esc_attr($this->current_notice_key); ?> h1,
-        .tmip-notice-<?php echo esc_attr($this->current_notice_key); ?> h2,
-        .tmip-notice-<?php echo esc_attr($this->current_notice_key); ?> h3 {
-            color: <?php echo esc_attr($font_color); ?> !important;
-			padding: 0px!important;
-			margin-top: 10px!important;
-			margin-bottom: 6px!important;
-        }
-        .tmip-notice-<?php echo esc_attr($this->current_notice_key); ?> {
-            font-size: <?php echo esc_attr($font_size); ?> !important;
-			color: <?php echo esc_attr($font_color); ?> !important;
-            line-height: 1.6 !important;
-            letter-spacing: 1.2px!important;
-        }
-        .tmip-notice-<?php echo esc_attr($this->current_notice_key); ?> p {
-            font-size: <?php echo esc_attr($font_size); ?> !important;
-			color: <?php echo esc_attr($font_color); ?> !important;
-			display:block !important;
-            line-height: 1.6 !important;
-            letter-spacing: 1.2px!important;
-        }
-        .tmip-notice-<?php echo esc_attr($this->current_notice_key); ?> a.button {
-            font-size: <?php echo esc_attr($font_size); ?> !important;
- 			color: <?php echo esc_attr($font_color); ?> !important;
-           	border: 2px solid #FEFEFE !important;
-           	border-radius: <?php echo esc_attr($border_radius); ?> !important;
-            margin-right: 10px;
-        }    
-        .tmip-notice-<?php echo esc_attr($this->current_notice_key); ?> .tmip-notice-dismiss {
-            font-size: <?php echo esc_attr($font_size); ?> !important;
- 			color: <?php echo esc_attr($font_color); ?> !important;
-           	border: 2px solid #333 !important;
-           	border-radius: <?php echo esc_attr($border_radius); ?> !important;
-        }
-        .tmip-notice-robot-img {
-            float: left;
-            width: 120px;
-            height: 120px;
-            padding-right: 20px;
-        }
-        </style>
-
-        <div class="notice updated promotion notice-info tmip-notice-<?php echo esc_attr($this->current_notice_key); ?>">
-            <?php if (isset($notice['image_url'])) : ?>
-                <img class="tmip-notice-robot-img" src="<?php echo esc_url($notice['image_url']); ?>">
+        <div class="notice notice-info tmip-notice-<?php echo esc_attr($this->current_notice_key); ?>" style="padding:12px; display:flex; align-items:flex-start; gap:12px;">
+            <?php if (!empty($notice['image_url'])) : ?>
+                <img src="<?php echo esc_url($notice['image_url']); ?>" width="48" height="48" alt="" style="margin-top:4px; flex-shrink:0;">
             <?php endif; ?>
-            
-            <input type="hidden" id="tmip_notice_nonce" value="<?php echo wp_create_nonce('tmip-notice-nonce'); ?>">
-            <input type="hidden" id="tmip_notice_key" value="<?php echo esc_attr($this->current_notice_key); ?>">
-            
-            <div>
-                <?php echo wp_kses_post($notice['message']); 
-				if (!empty($notice['action_popup'])) $action_popup='_blank'; else $action_popup='_self';
-				?>
+            <div style="min-width:0;">
+                <?php echo wp_kses_post($notice['message']); ?>
+                <p style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+                    <a href="<?php echo esc_url($notice['action_url']); ?>" target="<?php echo !empty($notice['action_popup']) ? '_blank' : '_self'; ?>" rel="noopener noreferrer" class="button button-primary"><?php echo esc_html($notice['action_text']); ?></a>
+                    <button type="button" class="button tmip-notice-dismiss" data-dismiss="snooze"><?php echo esc_html($notice['snooze_text']); ?></button>
+                    <button type="button" class="button-link tmip-notice-dismiss" data-dismiss="forever"><?php echo esc_html($notice['dismiss_text']); ?></button>
+                </p>
+                <p class="tmip-notice-error" role="alert" hidden></p>
             </div>
-            <div style="padding:10px 10px 10px 30px;">
-                <?php if (isset($notice['action_url']) && isset($notice['action_text'])) : ?>
-                    <a href="<?php echo esc_url($notice['action_url']); ?>" target="<?php echo trim($action_popup); ?>" class="button button-primary">
-                        <?php echo esc_html($notice['action_text']); ?>
-                    </a>
-                <?php endif; ?>
-                
-                <?php if (isset($notice['dismiss_text'])) : ?>
-                    <button type="button" class="button button-secondary tmip-notice-dismiss" data-dismiss="forever">
-                        <?php echo esc_html($notice['dismiss_text']); ?>
-                    </button>
-                <?php endif; ?>
-                
-                <?php if (isset($notice['snooze_text'])) : ?>
-                    <button type="button" class="button button-secondary tmip-notice-dismiss" data-dismiss="snooze">
-                        <?php echo esc_html($notice['snooze_text']); ?>
-                    </button>
-                <?php endif; ?>
-            </div>
-			<div style="clear: both;"></div>
         </div>
-
         <script>
-        (function($) {
-            $(document).on('click', '.tmip-notice-dismiss', function(e) {
-                e.preventDefault();
-                var $notice = $(this).closest('.tmip-notice-<?php echo esc_attr($this->current_notice_key); ?>');
-                var dismissAction = $(this).data('dismiss');
-                var nonce = $('#tmip_notice_nonce').val();
-                var noticeKey = $('#tmip_notice_key').val();
-
-                $notice.find('.button').prop('disabled', true);
-                
-                $.post(ajaxurl, {
-                    action: 'tmip_dismiss_notice',
-                    dismiss: dismissAction,
-                    notice_key: noticeKey,
-                    _wpnonce: nonce
-                })
-                .done(function() {
-                    $notice.fadeOut(300, function() {
-                        $(this).remove();
-                    });
-                })
-                .fail(function(xhr) {
-                    alert('Error: ' + xhr.responseText);
-                    $notice.find('.button').prop('disabled', false);
+        (function() {
+            var notice = document.querySelector(<?php echo wp_json_encode('.tmip-notice-' . $this->current_notice_key); ?>);
+            if (!notice) return;
+            var buttons = notice.querySelectorAll('.tmip-notice-dismiss');
+            Array.prototype.forEach.call(buttons, function(button) {
+                button.addEventListener('click', function() {
+                    Array.prototype.forEach.call(buttons, function(b) { b.disabled = true; });
+                    var request = new XMLHttpRequest();
+                    request.open('POST', <?php echo wp_json_encode(admin_url('admin-ajax.php')); ?>);
+                    request.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+                    function fail() {
+                        Array.prototype.forEach.call(buttons, function(b) { b.disabled = false; });
+                        var error = notice.querySelector('.tmip-notice-error');
+                        error.textContent = <?php echo wp_json_encode(__('Could not save your preference. Please try again.', 'tracemyip-local-stats')); ?>;
+                        error.hidden = false;
+                    }
+                    request.onload = function() {
+                        try {
+                            if (request.status >= 200 && request.status < 300 && JSON.parse(request.responseText).success) {
+                                notice.parentNode.removeChild(notice);
+                            } else { fail(); }
+                        } catch (e) { fail(); }
+                    };
+                    request.onerror = fail;
+                    request.ontimeout = fail;
+                    request.timeout = 15000;
+                    request.send('action=tmip_dismiss_notice&dismiss=' + encodeURIComponent(button.getAttribute('data-dismiss')) + '&notice_key=' + encodeURIComponent(<?php echo wp_json_encode($this->current_notice_key); ?>) + '&_wpnonce=' + encodeURIComponent(<?php echo wp_json_encode(wp_create_nonce('tmip-notice-nonce')); ?>));
                 });
             });
-        })(jQuery);
+        })();
         </script>
         <?php
     }
@@ -381,8 +324,8 @@ class TMIPSystemNotices {
             wp_send_json_error(__('Permission denied', 'tracemyip-visitor-analytics-ip-tracking-control'), 403);
         }
 
-        $action = isset($_POST['dismiss']) ? sanitize_text_field($_POST['dismiss']) : '';
-        $notice_key = isset($_POST['notice_key']) ? sanitize_text_field($_POST['notice_key']) : '';
+        $action = isset($_POST['dismiss']) && is_string($_POST['dismiss']) ? sanitize_key(wp_unslash($_POST['dismiss'])) : '';
+        $notice_key = isset($_POST['notice_key']) && is_string($_POST['notice_key']) ? sanitize_key(wp_unslash($_POST['notice_key'])) : '';
 
         if (empty($notice_key) || !isset($this->notices[$notice_key])) {
             wp_send_json_error(__('Invalid notice', 'tracemyip-visitor-analytics-ip-tracking-control'), 400);
@@ -403,8 +346,8 @@ class TMIPSystemNotices {
             case 'snooze':
                 $days = absint($snooze_days);
                 $snoozed = get_transient(tmip_user_notice_snoozed) ?: [];
-                $snoozed[$notice_key] = time() + ($days * DAY_IN_SECONDS);
-                set_transient(tmip_user_notice_snoozed, $snoozed, $days * DAY_IN_SECONDS);
+                $snoozed[$notice_key] = max((int)($snoozed[$notice_key] ?? 0), time() + ($days * DAY_IN_SECONDS));
+                set_transient(tmip_user_notice_snoozed, $snoozed, max(1, max($snoozed) - time()));
                 wp_send_json_success();
                 break;
                 

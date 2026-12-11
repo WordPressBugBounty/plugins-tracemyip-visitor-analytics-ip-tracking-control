@@ -23,13 +23,15 @@ class TMIP_Local_Stats_Settings {
 		
 		// AJAX handlers for getting current IP
         add_action('wp_ajax_tmip_get_current_ip', array($this, 'ajax_get_current_ip'));
-        add_action('wp_ajax_nopriv_tmip_get_current_ip', array($this, 'ajax_get_current_ip'));
     }
 	
 	/**
      * AJAX handler for getting current IP
      */
     public function ajax_get_current_ip() {
+        if (!current_user_can('manage_options')) {
+            wp_send_json_error(array('message' => __('Permission denied', 'tracemyip-local-stats')), 403);
+        }
         check_ajax_referer('tmip_local_stats_nonce', 'security');
         
         $ip = $this->get_client_ip();
@@ -1613,6 +1615,12 @@ class TMIP_Local_Stats_Settings {
 
 
 	public function handle_maintenance_actions() {
+        if (!current_user_can('manage_options')) {
+            wp_die(esc_html__('Permission denied', 'tracemyip-local-stats'), '', array('response' => 403));
+        }
+        if (!isset($_POST['maintenance_action']) || !is_string($_POST['maintenance_action'])) {
+            wp_die(esc_html__('Invalid maintenance action', 'tracemyip-local-stats'), '', array('response' => 400));
+        }
 		if (!isset($_POST['maintenance_action']) || !check_admin_referer('tmip_maintenance_actions')) {
 			wp_safe_redirect(add_query_arg([
 				'page' => 'tmip_local_stats',
@@ -1621,7 +1629,7 @@ class TMIP_Local_Stats_Settings {
 			exit;
 		}
 
-		$action = sanitize_text_field($_POST['maintenance_action']);
+		$action = sanitize_key(wp_unslash($_POST['maintenance_action']));
 		$stats = TMIP_Local_Stats::init();
 		$redirect_args = [
 			'page' => 'tmip_local_stats',
@@ -1631,7 +1639,7 @@ class TMIP_Local_Stats_Settings {
 		try {
 			switch($action) {
 				case 'delete_old_data':
-					$days = isset($_POST['days_to_keep']) ? 
+					$days = isset($_POST['days_to_keep']) && is_scalar($_POST['days_to_keep']) ? 
 						min(max(absint($_POST['days_to_keep']), 1), 90) : 30;
 
 					if ($stats->delete_old_data($days)) {

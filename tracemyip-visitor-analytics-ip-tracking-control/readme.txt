@@ -1,193 +1,133 @@
-=== Trace My IP - Visitor IP Tracker, Stats Analytics & Page Views Counter with Email Alerts ===
+=== TraceMyIP - Visitor IP Tracker, Page View Statistics & Email Alerts ===
 Contributors: TraceMyIP
-Tags: visitor tracking, ip tracker, visitor stats, website analytics, statistics, stats, trace my ip, post views counter, page views tracker, email alerts, hits counter, ip blocker, visitor analytics
+Tags: visitor tracking, ip tracker, visitor stats, website analytics, postviews
 Requires at least: 2.0.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.2
-Stable tag: 2.75
+Stable tag: 2.76
 License: GPLv2 (or later)
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://www.paypal.com/donate/?hosted_button_id=TND7BL8C3KFEW
 Plugin URI: https://www.tracemyip.org
 
-Comprehensive visitor IP tracking and website analytics solution with real-time statistics, page view counting, and customizable email alerts. Monitor, block, and control visitor access with detailed IP analytics.
-
-== TWO Independent Visitor Tracking Systems Included ==
-
-**1. Cloud-Based SaaS Tracking**
-Embed a tracker code into your site and access full-featured analytics via the TraceMyIP SaaS console — integrated directly within your WordPress admin.
-
-**2. Local "UnFiltered Stats" Tracker**
-A standalone, compact tracking system that logs visitor activity directly inside your WordPress dashboard, with no external connections required to log the page views. It also captures data that other website statistics services may not be able to detect due to web tracker blockers.
-
-== FEATURE HIGHLIGHTS ==
-* **All your sites. Real-time stats. AI-free, with no data sharing.**
-* [UnFiltered Stats Tracker](https://www.tracemyip.org/tools/link-click-tracker-ad-clicks-counter-ip-blocker/?wpp=readme_txt) - instantly view behind-the-scenes activity right inside WordPress, including key server requests like post, page, and article views, scraping attempts, AD and tracking blocked page views, IPv4 and IPv6 connections (hosting server must have IPv6 support), ghost traffic and traffic trends — directly on your WordPress dashboard.
-* [WordPress Blog **Visitor IP Tracking** and Analytics](https://www.tracemyip.org/website-analytics.htm?wpp=readme_txt)
-* [Website Visits **Email Alerts**](https://www.tracemyip.org/website-visitors-alerts.htm?wpp=readme_txt)
-* [Page **Visitor IP** Blocking and Control](https://www.tracemyip.org/learn/how-to-block-an-ip-address-1017/?wpp=readme_txt)
-* [WordPress individual **Link Tracking**](https://www.tracemyip.org/tools/link-click-tracker-ad-clicks-counter-ip-blocker/?wpp=readme_txt)
-* [Tracking WordPress **Visitor IP changes** and **Visitor Tagging**](https://www.tracemyip.org/tools/online-address-book-web-contact-list/?wpp=readme_txt)
-* [EU GDPR Compliant Website and Blog Tracking](https://www.tracemyip.org/GDPR-compliant-website-tracking-software.htm?wpp=readme_txt)
-* [Cookieless Tracking for WordPress](https://www.tracemyip.org/tools/cookie-free-tracking-analytics-eu-cookie-law-solution/)
-* **Provides additional features** and targeted IP data to **complement built-in dashboard statistics** and popular analytics tools such as *Google Analytics, Semrush, Adobe Analytics, Statcounter, Clicky, Matomo Analytics, Plausible, Fathom Analytics, Piwik PRO, Heap, Mixpanel, Amplitude, cPanel Analytics*, and more. 
-
-IP address data can be matched with other statistics platforms and tagged to reveal visit history for individual site visitors.
+Track visitor IPs and page views with local WordPress statistics. Add advanced visitor tracking, email alerts and access controls with TraceMyIP.org.
 
 == Description ==
 
-**Trace My IP** is the ultimate WordPress plugin for visitor tracking, IP analytics, and website statistics. Get detailed insights about your visitors including:
+The official TraceMyIP.org plugin for WordPress combines local visitor IP statistics and page view tracking with an advanced online visitor tracking service. Use the built-in UnFiltered Stats without account registration, or connect the TraceMyIP.org Visitor Tracker for detailed visitor activity, IP history, email alerts and website access controls. You can use either tracking system independently or both together.
 
-- Real-time **IP tracking** and geolocation data
-- Accurate **page views counter** and **post views counter**
-- Customizable **email alerts** for visitor activity
-- Advanced **visitor statistics** and **website analytics**
-- Powerful **IP blocker** and access control features
-- Comprehensive **visitor stats** dashboard
+= Local visitor statistics with UnFiltered Stats =
 
-== Key Features ==
+UnFiltered Stats records page views in your WordPress database. No TraceMyIP.org account or hosted tracker code is required for local tracking. The dashboard provides a view of recorded website activity, including traffic that may differ from the filtered statistics in the online TraceMyIP console.
 
-= Visitor Tracking & IP Analytics =
-- Complete **visitor IP tracker** with detailed location data
-- Advanced **website analytics** and traffic statistics
-- **Page views tracker** with historical data
-- **Post views counter** for individual content analysis
+* View hits and distinct IP counts for recent activity, today, yesterday, the last 7 days and this month.
+* Use daily traffic charts with separate or combined series for posts, pages, custom post types, media, other content, bots and unique visits.
+* Add a post views counter to WordPress admin lists for posts, pages and supported custom post types.
+* Review popular content and the most active IPv4 and IPv6 addresses (IPv6 depends on hosting support).
+* Exclude detected bots and crawlers, logged-in users, guests and selected IP addresses from new local records.
+* Select cookie-based or cookieless recording, configure the unique visit interval, date and time formats, and choose how long to retain IP data and aggregated statistics.
+* Use local maintenance controls to clean old data, delete all tracking data or reset local settings.
 
-= Access Control & Alerts =
-- **IP blocker** to restrict unwanted visitors
-- Custom rules for **IP access control**
-- Instant **email alerts** for specific visitor actions
-- Automated notifications for suspicious activity
+The dashboard and its detailed statistics are available to users with the manage_options capability (normally site administrators). A hit is a recorded page load, not necessarily a human visit. IP counts are not counts of individual people. Local tracking can miss requests that never execute its tracking script. Bot detection is based on identifiable signals and is not exhaustive.
 
-= Statistics & Reporting =
-- Comprehensive **visitor statistics** dashboard
-- Detailed **website analytics** reports
-- **Hits counter** with traffic trends analysis
-- Exportable **stats** for further analysis
+[Read more about UnFiltered Stats](https://www.tracemyip.org/learn/tracemyip-unfiltered-stats-for-wordpress-2981/).
 
-== Why Choose Trace My IP? ==
+= Advanced visitor tracking with TraceMyIP.org =
 
-**Optimized for accuracy:** Captures genuine user interactions while excluding bots, scrapers, and artificial traffic. Our advanced **IP tracker** provides the most reliable **visitor statistics** available.
+Connect an optional TraceMyIP.org account to use the hosted visitor tracking service. This is intended for publishers who need individual visitor activity rather than only cumulative website analytics. Features depend on your subscription and configuration.
 
-**Delivers TWO tracking systems in ONE:** Logs **all** visits — even those that are normally invisible due to the use of proxy scripts, ad blockers, and website tracker blockers.
+* [Visitor IP tracking and website analytics](https://www.tracemyip.org/website-analytics.htm), with visitor history, traffic sources, IP geolocation and device information.
+* [IP changes and visitor tagging](https://www.tracemyip.org/tools/online-address-book-web-contact-list/), with visitor activity across tracked projects.
+* [Visitor email alerts](https://www.tracemyip.org/learn/website-visitor-ip-alerts-and-email-notifications-1481/), scheduled notifications and console sound alerts.
+* [IP blocking and visitor access control](https://www.tracemyip.org/learn/how-to-block-an-ip-address-1017/) using a configured Page Tracker, including rule-based redirects and messages.
+* [Link and campaign tracking](https://www.tracemyip.org/tools/link-click-tracker-ad-clicks-counter-ip-blocker/).
+* [Privacy and GDPR configuration tools](https://www.tracemyip.org/GDPR-compliant-website-tracking-software.htm) and [cookieless tracking options](https://www.tracemyip.org/tools/cookie-free-tracking-analytics-eu-cookie-law-solution/).
 
-**Complete visitor insights:** From basic **page views counter** to advanced **website analytics**, get all the data you need in one powerful plugin.
+UnFiltered Stats remains usable without an account. The hosted service is an optional part of the same integration and may provide additional data maintenance features in future releases. No hosted maintenance requirement is introduced by this version.
 
-**Stay in control:** With our **IP blocker** and **email alerts**, you'll always know who's accessing your site and can take immediate action when needed.
+= External services and privacy =
+
+The local statistics module stores recorded IP addresses, visitor identifiers, browser user-agent strings, content identifiers, bot and login indicators, timestamps and aggregated counts in the WordPress database. Cookie-based recording uses a last-visit cookie to calculate unique visits. Cookieless mode disables that unique visit calculation. Configure retention and exclusions to suit your site, and obtain any consent required for your use of visitor tracking. IP addresses and other identifiers may be personal data.
+
+TraceMyIP.org is an external service. When you configure its Visitor Tracker or Page Tracker code, browsers load that code and send visitor and page activity information to TraceMyIP.org for analytics or configured visitor access rules. The hosted account, project, visitor history, alert and control features are processed by the service. Depending on tracking settings, data may include IP addresses, page URLs, referrers, browser and device information, cookies or other visitor identifiers. Free and premium subscriptions are available; some advanced features require a paid subscription.
+
+The My Projects, User Guide, Unlock Features and My Current IP screens connect to TraceMyIP.org services. Opening My Current IP sends the WordPress and plugin versions and the base64-encoded WordPress administrator email address to the existing TraceMyIP tools URL. Base64 is not encryption. Opening an IP lookup link sends the selected IP address to the configured lookup provider (TraceMyIP by default). The existing hosted setup and review screens use Font Awesome resources from Cloudflare's CDN. Optional share links open Facebook, X or the local email application only when selected. Review invitations use local activity counters and do not send those counts to a review service.
+
+* TraceMyIP [Terms of Service](https://www.tracemyip.org/tos.htm), [Privacy Policy](https://www.tracemyip.org/privacy.htm) and [GDPR Data Processing Addendum](https://www.tracemyip.org/gdpr-data-processing-addendum.htm).
+* Cloudflare [Privacy Policy](https://www.cloudflare.com/privacypolicy/).
+
+The plugin provides tracking configuration tools; installing it does not by itself establish compliance with privacy laws. Review your tracking choices, data retention and visitor notices before collecting data. Deactivation stops plugin tracking; uninstall removes plugin settings and local statistics on the installation where the cleanup runs. Back up any data you need before deleting the plugin.
 
 == Installation ==
 
-TraceMyIP features such as WordPress visitor IP tracking, website statistics, and visitor email alerts with IP control are activated by registering for access to your Trace My IP Console at TraceMyIP.org. 
+= Install and use local statistics =
 
-The built-in UnFiltered Stats Tracker is enabled immediately upon plugin installation.
+1. In WordPress, go to Plugins > Add New Plugin and search for TraceMyIP.
+2. Select Install Now, then Activate. Alternatively, upload the ZIP using Plugins > Add New Plugin > Upload Plugin.
+3. Open Dashboard to view TraceMyIP UnFiltered Stats. Visit a public page to generate activity; logged-in or other excluded visits will not be recorded.
+4. Go to TraceMyIP > UnFiltered Stats Settings (Local) > General. Make sure Enable UnFiltered Stats is selected. Choose Data Storage, date and time formats, view count columns and retention settings. Save Changes.
+5. Use the Dashboard tab to select the reports and chart series, and Log Filtering to exclude unwanted traffic. Save Changes on each tab you edit.
+6. To remove old local records or reset local settings, open Maintenance. Back up your data before using destructive actions.
 
-**The installation consists of 3 simple steps:**
+Local statistics do not require an account. You do not need to complete the hosted setup below unless you want its features. UnFiltered Stats requires PHP 7.4 or higher; the existing plugin PHP requirement is 7.2 for the hosted integration.
 
-**1.** Install the WordPress TraceMyIP plugin
+= Optional: connect the TraceMyIP Visitor Tracker =
 
-**2.** Register at www.tracemyip.org to get a WordPress site visitor tracker code and console access. Multiple sites are managed under the same analytics console.
-
-**3.** Place the code into the "Visitor Tracker Code" input box at the bottom of the TraceMyIP WordPress plugin settings page
-
-**That's ALL**! Now login to your TraceMyIP.org account and instantly observe website visitor activity in real-time.
-
-**Detailed steps to enable ALL TraceMyIP features and tools for WordPress:**
-
-* Install **Trace My IP** Wordpress plugin to instantly activate **UnFiltered Stats** Tracking. The settings can be set under the main TraceMyIP menu.
-* [**Sign Up**](https://www.tracemyip.org/tools/website-visitors-counter-traffic-tracker-statistics/index.php?sto=1&wpp=readme_txt) at TraceMyIP.org by selecting a Visitor Tracker style or click on the [**Add a New Project**] menu button of an existing TraceMyIP console account.
-* **Generate a Website Visitor Tracker code** with TraceMyIP.org. If the code is lost, log-in to your TraceMyIP console, go to "**My Projects**" page, and click on the "**tracker code**" link to recover your code.
-* Navigate to **TraceMyIP** plugin **Tracker Settings** settings page using the WordPress dashboard menu and **Paste the TraceMyIP Visitor Tracker code** into the [**visitor tracker code**] input box and click on the Update Settings button below
-* **Verify** that the Visitor Tracker icon shows up on **ALL** pages of your WordPress site, including the mobile pages
-* **If you need visitor IP blocking**, redirecting, and page access controls, generate a **Page Tracker Code** within your TraceMyIP project and place the code into the [**Page Tracker Code**] input box using the TraceMyIP plugin settings page
-* **To access the TraceMyIP console**, login to your WordPress and go to [Dashboard] => [TraceMyIP Reports]. 
-*Note: If your browser is not displaying reports from WordPress dashboard, open a new browser tab and login directly at* [**TraceMyIP.org**](https://www.tracemyip.org/?wpp=readme_txt)
-* To configure GDPR Compliance Tools, log in to TraceMyIP.org and navigate to [My Account] => [Advanced Tracking Settings]
-
-
-= Support for WordPress TraceMyIP Visitor IP Tracker =
-
-* For ALL tutorials and general information, please visit [Learn TraceMyIP](https://www.tracemyip.org/learn/?wpp=readme_txt) support site.
-
-* For the most frequently requested tutorials, please visit [Popular Guides](https://www.tracemyip.org/learn/most-popular-tracemyip-features-1594/?wpp=readme_txt) section.
-
-If you have difficulties with installation and require further help with the TraceMyIP visitor IP tracker plugin or need to report an issue, please [contact](https://www.tracemyip.org/contact.htm?wpp=readme_txt) TraceMyIP support.
-
+1. [Create a TraceMyIP account](https://www.tracemyip.org/tools/website-visitors-counter-traffic-tracker-statistics/index.php?sto=1) or sign in to an existing account. In My Projects, add a project or recover the tracker code for your site.
+2. Generate a JavaScript Visitor Tracker code. In WordPress, open TraceMyIP > Visitor Tracker Setup (SaaS).
+3. Paste the code into Visitor Tracker Code. Select the appropriate Tracker Icon Position, then click Update Settings. For an invisible tracker, use the Header script option and configure visibility in the hosted project.
+4. Visit a public page, verify the tracker is loading and check activity in My Projects. For a visible tracker, verify the icon on the pages you intend to track. Use [the installation guide](https://www.tracemyip.org/learn/wordpress-visitor-tracking-plugin-1382/) for setup details and [cache troubleshooting](https://www.tracemyip.org/learn/website-caching-cdn-and-website-analytics-and-visitor-tracking-issues-2422/) if scripts fail to load.
+5. If you need visitor access controls, create a Page Tracker in your hosted project, paste its JavaScript code into Page Tracker Code and click Update Settings. Configure rules in the hosted console.
+6. Open TraceMyIP > My Projects to see hosted statistics or sign in directly at [TraceMyIP.org](https://www.tracemyip.org/). Configure privacy options in your account as appropriate.
 
 == Frequently Asked Questions ==
 
-= Is TraceMyIP Visitor IP Stats Tracker a free service? =
+= Do I need a TraceMyIP.org account? =
 
-TraceMyIP offers both free and premium subscriptions. The free subscription provides essential features at no cost. For advanced users, the premium subscription includes enhanced visitor email and sound alerts, advanced GEO tracking and GDPR controls, additional data storage, and other features.
+No, not for UnFiltered Stats. An account and a configured Visitor Tracker code are required for the optional hosted analytics and visitor alerts. A Page Tracker is required for hosted access control rules.
 
-= What are the primary TraceMyIP features? =
+= Is the plugin free? =
 
-1. Website Visitor GEO IP Tracking, Address Book visitor tagging and visitor IP email alerts with console audio doorbell-like alerts
-2. WordPress Visitor IP Address Changes Tracking and Computer ID Tracking (Subject to GDPR Directive)
-3. Advanced WordPress Website Analytics and Statistics (some functions are similar to Google Analytics but also feature a visitor level analysis)
-4. Visitor IP Blocking and Visitor Traffic Control with Redirecting Rules using IP, Computer ID, connection and user system info 
-5. Link and Page Tracking and security access control based on an IP address and other visitor data
-6. AD Campaigns Tracking (some features are similar to Google Analytics + individual visitor tracking and surveillance)
-7. EU GDPR-compliant visitor tracking with selective GEO IP masking, Computer IP masking, and other GDPR compliance tools
-8. Compatibility with WordPress multisite, JavaScript tracking, and basic HTML tracking codes
-9. User-configurable dashboard with advanced options, auto-update and animated graphic charts
+The plugin and its local statistics module can be used without purchasing a subscription. TraceMyIP.org offers free and premium hosted plans. Check current features and limits on the service website before subscribing.
 
-= How TraceMyIP plugin is different from other website statistics services? = 
+= Why do local and hosted visitor counts differ? =
 
-* **TraceMyIP** has been around since year **2008**! It has been a trusted and reliable service that supports its users and relies on user feedback to stay consistent with feature demands. 
-* **Individual visitor** surveillance. Observe the behavior of any given WordPress site visitor over time, view changed IPs and browsing patterns.
-* **No inflated stats**. Ever noticed how your current statistics show plenty of visits to your site but you can rarely see actual continued interest in your content, very few conversions/purchases, or contact requests? This is because, on some sites, **over 80%** of logged visits are actually bots, scripts, and content scraping mechanisms that forge real visitor activity to gain access to the content.  As a result, it provides you with a false sense that your website attracts real people to read the content. TraceMyIP on the other hand blocks and filters the majority of content-scrapping mechanisms and bots, providing you with a more accurate picture of the amount of real people browsing your site.
-* **Email and console sound alerts**. Get notified via email and console when a specific person visits your site and get sound alerts whenever there's a new visit to your website while using your TraceMyIP console
-* **No major interface modifications**. We keep the interface consistent with a design that has been stable for over a decade and is based on user feedback. This prevents our users from avoiding never-ending interface changes that cause additional learning curves, reduce productivity, and cause headaches. Once you learn TraceMyIP, you will not need to completely re-learn it again anytime soon. Stability is the key to WordPress publishing productivity.
-* **No spam** and your account information is never sold or shared with third parties. Your account information, email address, and IP address remain private. You will only receive your TraceMyIP account notifications to the email address provided. TraceMyIP is proud to be a spam-free service!
+They collect and filter traffic separately. Local hits represent recorded page activity, while the hosted service applies its own visitor detection and filtering. IP addresses can be shared or change over time, so distinct IP counts do not measure distinct people.
 
-= How many websites can be tracked with TraceMyIP?= 
+= Can I exclude bots and my own visits? =
 
-A single user account can track up to 95 websites of any type simultaneously at the same time in real-time. All websites can be organized in groups with an easy site search function to quickly locate an active website project.
+Go to TraceMyIP > UnFiltered Stats Settings (Local) > Log Filtering. Choose Crawlers, AI Bots, Logged-in Users or Guests and enter IP addresses to exclude. The Crawlers and AI Bots switches currently use the same detection list. Changes affect new local records, not existing statistics or hosted filters.
 
-= What kind of alerts can I set up for the visits? =
+= Can I count page views without cookies? =
 
-**There are 2 types of alerts that can be configured**
+Yes. Select the cookieless Data Storage option in General settings. Page views and IP statistics remain available, but unique visit tracking is disabled. This option affects local tracking, not the hosted service configuration.
 
-1. Notifications while using the console - this provides visual and sound alerts whenever there are active visitors on your site
-2. Email alerts allow you to receive instant and scheduled email alerts for visitor IPs that were tagged using the TraceMyIP console.
+= Can I display view counts in WordPress? =
 
-= How do I get email notifications and alerts when a specific person visits my website? =
+Yes. In General settings, enable View Count Columns for Posts, Pages or available custom post types. Select the column position and save. The counts appear in the corresponding WordPress admin content lists.
 
-**You can TAG (bookmark) any visitor and set up an email alert**
+= How do I get visitor activity email alerts? =
 
-1. Locate the visitor on your logs that you would like to monitor
-2. Click on the Email Alerts icon next to the TAG button
-3. Assign the name and select when and how often you would like to get notified via email
+Set up the hosted Visitor Tracker. In your TraceMyIP console, locate a visitor, tag the visitor and use the Email Alerts control to select alert frequency. See the [visitor email alerts guide](https://www.tracemyip.org/learn/website-visitor-ip-alerts-and-email-notifications-1481/). Email alerts are not generated by UnFiltered Stats.
 
-For a step-by-step tutorial, see [Visitor Email Alerts](https://www.tracemyip.org/learn/website-visitor-ip-alerts-and-email-notifications-1481/?wpp=readme_txt)
+= Can I block visitor IP addresses? =
 
-= How do I hide the visitor tracker on my pages? =
+Yes, using a configured hosted Page Tracker and its access control rules. The local Log Filtering options exclude traffic from local recording; they do not block access to the website.
 
-**To properly hide the tracker icon and make it invisible:**
+= How do I hide the hosted tracker icon? =
 
-1. Enable the [Invisible Tracker] option by going to [My Projects] page, clicking on the [edit] link for the project, and selecting the [Invisible Tracker] option. You can also refer to this [Invisible tracker](https://www.tracemyip.org/learn/how-to-make-a-visitor-tracker-invisible-91/?wpp=readme_txt) tutorial.
-2. Navigate to the WordPress TraceMyIP plugin settings page, and using the "Tracker Icon Position" menu set the option to "Header Script". This may position the tracker on the left of the header or a footer, however, it will become completely invisible once the invisible tracker option is enabled.
+Use the Header script option under Tracker Icon Position and configure the invisible tracker in your TraceMyIP.org project if your subscription supports it. Follow the [invisible tracker guide](https://www.tracemyip.org/learn/how-to-make-a-visitor-tracker-invisible-91/). Do not hide the code with CSS as a substitute for the supported configuration.
 
-*Hiding the tracker with other methods will make tracking data unreliable as browsers tend to not load elements that are hidden otherwise.*
+= What if tracking stops working? =
 
-= What information do I get about each website visitor? =
+Confirm that local tracking is enabled, that the visitor is not excluded and that the tracking script runs on the page. For hosted tracking, verify the saved code and project status. Follow the [WordPress troubleshooting guide](https://www.tracemyip.org/learn/wordpress-plugin-stopped-working-2671/) if caching, minification or script optimization interferes. Change cache settings only as needed and verify tracking again.
 
-Some key information you'll find on your TraceMyIP reports includes:
+= Where can I get help? =
 
-* Website visitor IP address, IP address changes
-* WordPress post view counter: group posts and pages by URL or Page Title for accurate timeframe post and page view counts
-* Visitor GEO location on a city level
-* Number of visits and returns over time, full browsing activity history with full URLs of all pages visited and their exact time
-* Referring URLs where each visitor found the links to your site 
-* Search engine information that brought the visitor to your WordPress website
-* Visitor Organization, ISP data, hostname, Internet browser information, 
-* Visitor Computer specifications include computer ID, screen resolution, operating system, browser type, version, and device name and model. 
-
-Additionally, you have the flexibility to assign custom street addresses, phone numbers, and email addresses, and create specific visitor notes. This custom information will be associated with each person, ensuring easy visitor identification even if their IP address changes.
-
-= Can a specific visitor activity be identified on all of my websites? =
-
-With the IP tracking address book, you can effortlessly scan through all projects to locate the activity of a tagged visitor. Just TAG a visitor and click on the [activity] link to search all website logs for specific computer IP or ID activity.
+* [WordPress visitor tracker installation guide](https://www.tracemyip.org/learn/wordpress-visitor-tracking-plugin-1382/)
+* [UnFiltered Stats documentation](https://www.tracemyip.org/learn/tracemyip-unfiltered-stats-for-wordpress-2981/)
+* [TraceMyIP support](https://www.tracemyip.org/contact.htm)
+* [WordPress support forum](https://wordpress.org/support/plugin/tracemyip-visitor-analytics-ip-tracking-control/)
 
 == Screenshots ==
 
@@ -217,7 +157,7 @@ With the IP tracking address book, you can effortlessly scan through all project
 
 13. Visitor Console Alerts - the console alerts work together with email alerts and notify users of a tagged visitor activity. The console alerts can either be configured as real-time popup notifications or compact single-line notifications that can be opened to see a full list of recent visitor activity alerts.
 
-14. New visitor activity audio alerts with custom sound patterns. Set the threshold for the number of visitors across all monitored websites to trigger a sound alert.
+14. UnFiltered Stats dashboard with local visitor IP counts, page view statistics, daily traffic charts and popular content reports.
 
 == Upgrade Notice ==
 
@@ -231,6 +171,15 @@ With the IP tracking address book, you can effortlessly scan through all project
 * Notice: Consequent versions will require PHP 7.2 or higher.
 
 == Changelog ==
+
+= Version 2.76 =
+- Updated the plugin title, repository description, installation guide and search tags.
+- Clarified account-free UnFiltered Stats and optional TraceMyIP.org tracking.
+- Added an UnFiltered Stats dashboard screenshot.
+- Improved review reminders for local and hosted tracker users, with fewer invitations and neutral review links.
+- Limited the optional hosted tracker setup reminder to its settings screen.
+- Restricted local statistics dashboard access, maintenance actions and IP lookup settings requests to users with administrator-level permissions.
+- Retained the WordPress 7.2 compatibility declaration from the tested 2.75 baseline.
 
 = Version 2.75  =
 - Added new User Agent Browser and OS definitions

@@ -37,6 +37,7 @@ class TMIP_Local_Stats_Dashboard {
 	}  
 	
 	public function add_dashboard_widget() {
+        if (!current_user_can('manage_options')) return;
 		
 		if (!get_option('tmip_lc_enable_unfiltered_stats', 1)) {
 				return;
@@ -90,7 +91,7 @@ class TMIP_Local_Stats_Dashboard {
 
 
     public function enqueue_dashboard_assets($hook) {
-        if ('index.php' !== $hook) return;
+        if ('index.php' !== $hook || !current_user_can('manage_options')) return;
         
         wp_enqueue_script('apexcharts', TMIP_LOCAL_STATS_URL . 'assets/apexcharts/dist/apexcharts.min.js', array(), TMIP_LOCAL_STATS_VERSION, true);
         wp_enqueue_style('apexcharts-local-css', TMIP_LOCAL_STATS_URL . 'assets/css/ls-apexcharts.css', array(), TMIP_LOCAL_STATS_VERSION);
@@ -110,6 +111,7 @@ class TMIP_Local_Stats_Dashboard {
 	
 	// In ls-dashboard-widget.php
 	public function get_daily_stats_ajax() {
+        if (!current_user_can('manage_options')) wp_send_json_error(array('message' => 'Insufficient permissions'), 403);
 		if (!check_ajax_referer('tmip_dashboard_nonce', 'security', false)) {
 
 			wp_send_json_error('Invalid security token');
@@ -428,6 +430,7 @@ class TMIP_Local_Stats_Dashboard {
 	
     
     public function render_dashboard_widget() {
+        if (!current_user_can('manage_options')) return;
 		
 		$show_recent = get_option('tmip_lc_enable_recent_views', 1);
 		$recent_minutes = get_option('tmip_lc_recent_views_minutes', 15); // Get user configured minutes
@@ -1368,22 +1371,24 @@ jQuery(document).ready(function($) {
 			return;
 		}
 
-		if (!current_user_can('read')) {
+		if (!current_user_can('manage_options')) {
 			wp_send_json_error(array(
 				'message' => 'Insufficient permissions'
-			));
+			), 403);
 			return;
 		}
 
 		try {
-			$content_type = sanitize_text_field($_POST['content_type']);
-			$page = absint($_POST['page']);
-			$limit = absint($_POST['limit']);
+			$content_type = isset($_POST['content_type']) && is_string($_POST['content_type']) ? sanitize_key(wp_unslash($_POST['content_type'])) : '';
+            $page = isset($_POST['page']) && is_scalar($_POST['page']) ? max(1, min(1000000, absint($_POST['page']))) : 1;
+            $limit = isset($_POST['limit']) && is_scalar($_POST['limit']) ? max(1, min(30, absint($_POST['limit']))) : 10;
 
 			if ($content_type === 'active-ips') {
 				$content = $this->render_active_ips($page);
 			} else {
-				$post_type = sanitize_text_field($_POST['post_type']);
+				$post_type = isset($_POST['post_type']) && is_string($_POST['post_type']) ? sanitize_key(wp_unslash($_POST['post_type'])) : '';
+                $type = get_post_type_object($post_type);
+                if (!$type || !$type->public) wp_send_json_error(array('message' => 'Invalid content type'), 400);
 				$content = $this->render_top_content($post_type, $limit, $page);
 			}
 
